@@ -1,51 +1,53 @@
-import tkinter as tk
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.core.window import Window
 
-root = tk.Tk()
-root.title("Hamo Free V")
-root.geometry("360x600")
-root.configure(bg="#111111")
+Window.clearcolor = (0.06, 0.06, 0.07, 1)
 
-title = tk.Label(
-    root,
-    text="HAMO FREE «V»",
-    font=("Arial", 23, "bold"),
-    fg="#ff3030",
-    bg="#111111"
-)
-title.pack(pady=25)
+class HamoApp(App):
+    def build(self):
+        root = BoxLayout(
+            orientation="vertical",
+            padding=20,
+            spacing=15
+        )
 
-subtitle = tk.Label(
-    root,
-    text="REWARDS • SECURITY • BALANCE",
-    fg="white",
-    bg="#111111"
-)
-subtitle.pack(pady=10)
+        root.add_widget(Label(
+            text="[b]HAMO FREE «V»[/b]",
+            markup=True,
+            font_size=28,
+            color=(1, 0.1, 0.15, 1),
+            size_hint_y=0.2
+        ))
 
-features = [
-    "Vodafone Offers",
-    "Internet Packages",
-    "Security Alerts",
-    "Remaining Balance"
-]
+        root.add_widget(Label(
+            text="REWARDS • SECURITY • BALANCE",
+            font_size=12
+        ))
 
-for feature in features:
-    tk.Button(
-        root,
-        text=feature,
-        font=("Arial", 13, "bold"),
-        bg="#c90020",
-        fg="white",
-        width=25,
-        pady=12
-    ).pack(pady=9)
+        items = [
+            "Vodafone Offers",
+            "Internet Packages",
+            "Security Alerts",
+            "My Balance"
+        ]
 
-footer = tk.Label(
-    root,
-    text="BY MOHAMED ELSAIYED",
-    fg="#888888",
-    bg="#111111"
-)
-footer.pack(side="bottom", pady=20)
+        for item in items:
+            btn = Button(
+                text=item,
+                background_normal="",
+                background_color=(0.75, 0.02, 0.08, 1),
+                size_hint_y=None,
+                height=60
+            )
+            root.add_widget(btn)
 
-root.mainloop()
+        root.add_widget(Label(
+            text="BY MOHAMED ELSAIYED"
+        ))
+
+        return root
+
+HamoApp().run()
