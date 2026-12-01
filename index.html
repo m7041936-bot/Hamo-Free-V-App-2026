@@ -61,7 +61,7 @@ footer strong{color:#e00019}
 <button class="action" type="button" onclick="setMode('login')">تسجيل الدخول</button>
 <button class="action" type="button" onclick="setMode('signup')">إنشاء حساب</button>
 </div>
-<form id="authForm">
+<form id="authForm" onsubmit="event.preventDefault()">
 <div id="nameBox" style="display:none">
 <label>الاسم</label>
 <input id="name" type="text" placeholder="اسمك">
