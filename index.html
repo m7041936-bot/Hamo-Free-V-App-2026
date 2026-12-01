@@ -2,212 +2,239 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hamo Free V | 2026</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *{box-sizing:border-box}
-    body{
-      margin:0;min-height:100vh;
-      font-family:Arial,sans-serif;
-      background:radial-gradient(circle at top,#351014,#090909 55%);
-      color:#fff;display:flex;align-items:center;
-      justify-content:center;padding:20px
-    }
-    .container{width:100%;max-width:430px}
-    .brand{text-align:center;margin-bottom:25px}
-    .logo{
-      width:85px;height:85px;border:2px solid #d52b36;
-      border-radius:24px;display:grid;place-items:center;
-      margin:auto;font-size:32px;font-weight:bold;
-      color:#fff;background:linear-gradient(145deg,#410b12,#111);
-      box-shadow:0 0 25px #a7192944
-    }
-    h1{font-size:27px;margin:15px 0 8px}
-    h1 span{color:#e33b46}
-    .subtitle{color:#aaa;font-size:14px}
-    .card{
-      background:#151515;border:1px solid #393939;
-      border-radius:20px;padding:25px;
-      box-shadow:0 15px 45px #0008
-    }
-    .tabs{display:flex;gap:10px;margin-bottom:23px}
-    .tabs button{
-      flex:1;padding:12px;border:1px solid #444;
-      border-radius:10px;background:#222;color:#bbb;
-      font-size:15px;cursor:pointer
-    }
-    .tabs button.active{background:#b91f2c;color:white;border-color:#b91f2c}
-    label{display:block;margin:15px 0 8px;color:#ddd;font-size:14px}
-    input{
-      width:100%;padding:14px;border-radius:10px;
-      border:1px solid #444;background:#0c0c0c;
-      color:white;font-size:15px;outline:none
-    }
-    input:focus{border-color:#d52b36}
-    .submit{
-      width:100%;padding:14px;margin-top:22px;
-      border:0;border-radius:10px;background:#c42633;
-      color:white;font-size:16px;font-weight:bold;cursor:pointer
-    }
-    .submit:disabled{opacity:.6}
-    #message{
-      display:none;margin-top:16px;padding:12px;
-      border-radius:9px;background:#252525;
-      color:#eee;font-size:14px;line-height:1.7
-    }
-    .welcome{text-align:center;display:none}
-    .welcome h2{color:#e33b46}
-    .logout{
-      margin-top:20px;padding:12px 25px;
-      border:0;border-radius:9px;background:#c42633;
-      color:white;cursor:pointer
-    }
-    footer{text-align:center;color:#888;font-size:12px;margin-top:22px}
-    footer strong{color:#ddd}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamo Free «V»</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+button{cursor:pointer;font-family:inherit}
+header{background:#080808;border:1px solid #b90012;border-radius:0 0 20px 20px;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;box-shadow:0 4px 20px #d0002440}
+.logo{font-size:35px;font-weight:900;color:#e00019}
+.logo span{color:#ddd}
+.brand small{display:block;color:#aaa;margin-top:5px}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#ccc;padding:12px;font-size:16px}
+nav button:hover,nav button.active{color:#ff182e}
+.hero{margin:15px auto;max-width:1450px;min-height:260px;padding:35px 5%;display:flex;align-items:center;justify-content:space-around;gap:20px;flex-wrap:wrap;background:radial-gradient(circle at left,#460811,#111 60%,#080808);border:1px solid #54101a;border-radius:18px;text-align:center}
+.hero-logo{font-size:90px;font-weight:900;color:#ddd;text-shadow:3px 3px #d00019}
+.hero-logo span{color:#ed001c}
+.hero h1{font-size:clamp(30px,5vw,58px);margin:8px 0}
+.hero h1 span{color:#ed001c}
+.hero p{color:#ddd;font-size:17px}
+.hero .tagline{color:#ff2338;font-size:22px;font-weight:bold}
+main{max-width:1450px;margin:auto;padding:15px}
+.section-title{font-size:24px;border-right:4px solid #ed001c;padding-right:12px;margin:28px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#191919,#090909);border:1px solid #414141;border-radius:15px;overflow:hidden;min-height:240px;box-shadow:0 8px 20px #0008}
+.card-head{background:linear-gradient(90deg,#79000c,#dc001b);padding:14px;font-size:20px;font-weight:bold}
+.card-body{padding:22px;text-align:center}
+.symbol{font-size:55px;margin:8px}
+.card p{color:#ccc;line-height:1.8}
+.outline{border:1px solid #e00019;color:#fff;background:#111;border-radius:25px;padding:10px 24px;margin-top:10px}
+.outline:hover{background:#a90014}
+.account{border-color:#a90014}
+.account .card-body{padding:25px}
+.email{color:#ff394c;overflow-wrap:anywhere}
+.status{color:#aaa;font-size:13px}
+.panel{display:none}
+.panel.active{display:block}
+.notice{background:#171717;border:1px solid #4a2225;border-radius:12px;padding:18px;margin:15px 0;color:#ddd;line-height:1.8}
+footer{margin-top:40px;border-top:2px solid #d00019;padding:24px;text-align:center;color:#aaa}
+footer strong{color:#e00019}
+#auth{max-width:430px;margin:70px auto;padding:25px;background:#151515;border:1px solid #444;border-radius:18px}
+#auth h2{text-align:center;color:#ed001c}
+#auth label{display:block;margin:16px 0 8px}
+#auth input{width:100%;padding:14px;background:#090909;border:1px solid #444;border-radius:10px;color:white;font-size:16px}
+.action{width:100%;padding:14px;margin-top:18px;background:#c40019;color:white;border:0;border-radius:10px;font-size:17px}
+#message{display:none;background:#292929;padding:12px;margin-top:15px;border-radius:8px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}nav button{font-size:14px;padding:8px}.hero{padding:25px 12px}.hero-logo{font-size:65px}}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header class="brand">
-      <div class="logo">HV</div>
-      <h1>HAMO <span>FREE «V»</span></h1>
-      <p class="subtitle">مرحباً بك في منصتنا الرقمية</p>
-    </header>
 
-    <section class="card" id="authCard">
-      <div class="tabs">
-        <button class="active" id="loginTab" type="button">تسجيل الدخول</button>
-        <button id="signupTab" type="button">إنشاء حساب</button>
-      </div>
+<section id="auth">
+<h2>HAMO FREE «V»</h2>
+<p style="text-align:center;color:#aaa">مرحباً بك في منصتنا الرقمية</p>
+<div style="display:flex;gap:8px">
+<button class="action" type="button" onclick="setMode('login')">تسجيل الدخول</button>
+<button class="action" type="button" onclick="setMode('signup')">إنشاء حساب</button>
+</div>
+<form id="authForm">
+<div id="nameBox" style="display:none">
+<label>الاسم</label>
+<input id="name" type="text" placeholder="اسمك">
+</div>
+<label>البريد الإلكتروني</label>
+<input id="email" type="email" required placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label>
+<input id="password" type="password" required minlength="6" placeholder="كلمة المرور">
+<button class="action" id="submitBtn">تسجيل الدخول</button>
+</form>
+<div id="message"></div>
+</section>
 
-      <form id="authForm">
-        <div id="nameField" style="display:none">
-          <label for="name">الاسم</label>
-          <input id="name" type="text" placeholder="اكتب اسمك">
-        </div>
+<div id="site" style="display:none">
+<header>
+<div class="brand">
+<div class="logo">♛ H<span>V</span></div>
+<strong>Hamo Free «V»</strong>
+<small>تم التطوير بواسطة Mohamed Elsaiyed</small>
+</div>
+<nav>
+<button class="active" data-panel="home">⌂ الرئيسية</button>
+<button data-panel="offers">🎁 العروض</button>
+<button data-panel="coupons">٪ الكوبونات</button>
+<button data-panel="updates">⟳ التحديثات</button>
+<button data-panel="account">♟ حسابي</button>
+</nav>
+</header>
 
-        <label for="email">البريد الإلكتروني</label>
-        <input id="email" type="email" required placeholder="example@email.com">
+<section class="hero">
+<div class="hero-logo">♛ H<span>V</span></div>
+<div>
+<h1>مرحباً بك في <span>Hamo Free «V»</span></h1>
+<p>منصتك الرقمية للحصول على أفضل العروض والكوبونات والتحديثات</p>
+<div class="tagline">كل ما تحتاجه في مكان واحد</div>
+</div>
+</section>
 
-        <label for="password">كلمة المرور</label>
-        <input id="password" type="password" required minlength="6" placeholder="6 أحرف على الأقل">
+<main>
+<section id="home" class="panel active">
+<h2 class="section-title">لوحة التحكم الرئيسية</h2>
+<div class="grid">
+<div class="card">
+<div class="card-head">🎁 العروض المتاحة</div>
+<div class="card-body"><div class="symbol">🎁</div><p>اكتشف العروض والفرص المميزة</p><button class="outline" onclick="openPanel('offers')">عرض المزيد</button></div>
+</div>
+<div class="card">
+<div class="card-head">٪ الكوبونات</div>
+<div class="card-body"><div class="symbol">🎟️</div><p>تابع الكوبونات والتخفيضات الجديدة</p><button class="outline" onclick="openPanel('coupons')">عرض المزيد</button></div>
+</div>
+<div class="card">
+<div class="card-head">⟳ آخر التحديثات</div>
+<div class="card-body"><div class="symbol">📢</div><p>تابع آخر أخبار وتحديثات المنصة</p><button class="outline" onclick="openPanel('updates')">عرض المزيد</button></div>
+</div>
+<div class="card account">
+<div class="card-head">♟ حسابك</div>
+<div class="card-body"><div class="symbol">👤</div><p>مرحباً بك مجدداً</p><p class="email" id="userEmail"></p><button class="outline" onclick="openPanel('account')">حسابي</button></div>
+</div>
+</div>
+</section>
 
-        <button class="submit" id="submitBtn" type="submit">تسجيل الدخول</button>
-      </form>
-      <div id="message" role="status"></div>
-    </section>
+<section id="offers" class="panel">
+<h2 class="section-title">🎁 العروض المتاحة</h2>
+<div class="notice">سيتم الإعلان عن العروض الجديدة هنا عند إضافتها من إدارة الموقع.</div>
+</section>
 
-    <section class="card welcome" id="welcomeCard">
-      <h2>أهلاً بك في Hamo Free V</h2>
-      <p id="userEmail"></p>
-      <p>تم تسجيل الدخول بنجاح.</p>
-      <button class="logout" id="logoutBtn">تسجيل الخروج</button>
-    </section>
+<section id="coupons" class="panel">
+<h2 class="section-title">🎟️ الكوبونات</h2>
+<div class="notice">قسم الكوبونات جاهز لاستقبال الكوبونات الجديدة. لا توجد كوبونات منشورة حالياً.</div>
+</section>
 
-    <footer>تم التطوير بواسطة <strong>Mohamed Elsaiyed</strong></footer>
-  </main>
+<section id="updates" class="panel">
+<h2 class="section-title">📢 آخر التحديثات</h2>
+<div class="notice">مرحباً بك في Hamo Free «V». تابع هذه الصفحة لمعرفة التحديثات القادمة.</div>
+</section>
 
-  <script>
-    const SUPABASE_URL = "https://ekkgranmghdgrfsplqny.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_fAm6ZQg3be3FSmqFaUK0sg_aXlWz9qJ";
+<section id="account" class="panel">
+<h2 class="section-title">👤 حسابي</h2>
+<div class="card account">
+<div class="card-head">بيانات الحساب</div>
+<div class="card-body">
+<div class="symbol">👤</div>
+<p>البريد الإلكتروني:</p>
+<p class="email" id="accountEmail"></p>
+<p class="status">حالة الحساب: مسجل الدخول</p>
+<button class="action" onclick="logout()">تسجيل الخروج</button>
+</div>
+</div>
+</section>
+</main>
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<footer>
+<strong>Hamo Free «V»</strong>
+<p>أمان - ثقة - تجربة أفضل</p>
+<p>© جميع الحقوق محفوظة</p>
+<p>تم التطوير بواسطة Mohamed Elsaiyed</p>
+</footer>
+</div>
 
-    let mode = "login";
+<script>
+const URL="https://ekkgranmghdgrfsplqny.supabase.co";
+const KEY="sb_publishable_fAm6ZQg3be3FSmqFaUK0sg_aXlWz9qJ";
+const db=window.supabase.createClient(URL,KEY);
+let mode="login";
 
-    const loginTab = document.getElementById("loginTab");
-    const signupTab = document.getElementById("signupTab");
-    const nameField = document.getElementById("nameField");
-    const submitBtn = document.getElementById("submitBtn");
-    const message = document.getElementById("message");
-
-    function showMessage(text) {
-      message.textContent = text;
-      message.style.display = "block";
-    }
-
-    function setMode(newMode) {
-      mode = newMode;
-      message.style.display = "none";
-      loginTab.classList.toggle("active", mode === "login");
-      signupTab.classList.toggle("active", mode === "signup");
-      nameField.style.display = mode === "signup" ? "block" : "none";
-      submitBtn.textContent = mode === "login" ? "تسجيل الدخول" : "إنشاء حساب";
-    }
-
-    loginTab.addEventListener("click", () => setMode("login"));
-    signupTab.addEventListener("click", () => setMode("signup"));
-
-    function showUser(user) {
-      document.getElementById("authCard").style.display = "none";
-      document.getElementById("welcomeCard").style.display = "block";
-      document.getElementById("userEmail").textContent = user.email || "";
-    }
-
-    function showLogin() {
-      document.getElementById("authCard").style.display = "block";
-      document.getElementById("welcomeCard").style.display = "none";
-    }
-
-    document.getElementById("authForm").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      message.style.display = "none";
-      submitBtn.disabled = true;
-
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const name = document.getElementById("name").value.trim();
-
-      try {
-        if (mode === "signup") {
-          const { data, error } = await db.auth.signUp({
-            email,
-            password,
-            options: { data: { full_name: name } }
-          });
-          if (error) throw error;
-
-          if (data.session) {
-            showUser(data.user);
-          } else {
-            showMessage("تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.");
-          }
-        } else {
-          const { data, error } = await db.auth.signInWithPassword({
-            email, password
-          });
-          if (error) throw error;
-          showUser(data.user);
-        }
-      } catch (error) {
-        showMessage("تعذر إكمال العملية: " + error.message);
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      const { error } = await db.auth.signOut();
-      if (error) {
-        showMessage(error.message);
-      } else {
-        showLogin();
-        setMode("login");
-      }
-    });
-
-    async function checkSession() {
-      const { data } = await db.auth.getSession();
-      if (data.session) showUser(data.session.user);
-    }
-
-    db.auth.onAuthStateChange((_event, session) => {
-      if (session) showUser(session.user);
-    });
-
-    checkSession();
-  </script>
+function msg(t){
+const el=document.getElementById("message");
+el.textContent=t;
+el.style.display="block";
+}
+function setMode(m){
+mode=m;
+document.getElementById("nameBox").style.display=m==="signup"?"block":"none";
+document.getElementById("submitBtn").textContent=m==="signup"?"إنشاء حساب":"تسجيل الدخول";
+document.getElementById("message").style.display="none";
+}
+function showUser(user){
+if(!user)return;
+document.getElementById("auth").style.display="none";
+document.getElementById("site").style.display="block";
+document.getElementById("userEmail").textContent=user.email||"";
+document.getElementById("accountEmail").textContent=user.email||"";
+}
+function openPanel(id){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));
+window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>{
+b.addEventListener("click",()=>openPanel(b.dataset.panel));
+});
+document.getElementById("authForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const btn=document.getElementById("submitBtn");
+btn.disabled=true;
+try{
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+let result;
+if(mode==="signup"){
+const name=document.getElementById("name").value.trim();
+result=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+if(!result.error){
+if(result.data.session)showUser(result.data.user);
+else msg("تم إنشاء الحساب. افتح رسالة البريد الإلكتروني وأكد حسابك، ثم سجل الدخول.");
+}
+}else{
+result=await db.auth.signInWithPassword({email,password});
+if(!result.error)showUser(result.data.user);
+}
+if(result.error)msg("تعذر إكمال العملية: "+result.error.message);
+}catch(err){msg("حدث خطأ. حاول مرة أخرى.");}
+finally{btn.disabled=false;}
+});
+async function logout(){
+const {error}=await db.auth.signOut();
+if(error){alert("تعذر تسجيل الخروج. حاول مرة أخرى.");return;}
+document.getElementById("site").style.display="none";
+document.getElementById("auth").style.display="block";
+setMode("login");
+}
+db.auth.onAuthStateChange((event,session)=>{
+if(session)showUser(session.user);
+else if(event==="SIGNED_OUT"){
+document.getElementById("site").style.display="none";
+document.getElementById("auth").style.display="block";
+}
+});
+(async()=>{
+const {data}=await db.auth.getSession();
+if(data.session)showUser(data.session.user);
+})();
+</script>
 </body>
 </html>
