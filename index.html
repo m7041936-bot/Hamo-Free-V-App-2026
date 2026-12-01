@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hamo Free «V»</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
 button{cursor:pointer;font-family:inherit}
@@ -34,7 +36,6 @@ main{max-width:1450px;margin:auto;padding:15px}
 .outline{border:1px solid #e00019;color:#fff;background:#111;border-radius:25px;padding:10px 24px;margin-top:10px}
 .outline:hover{background:#a90014}
 .account{border-color:#a90014}
-.account .card-body{padding:25px}
 .email{color:#ff394c;overflow-wrap:anywhere}
 .status{color:#aaa;font-size:13px}
 .panel{display:none}
@@ -47,40 +48,56 @@ footer strong{color:#e00019}
 #auth label{display:block;margin:16px 0 8px}
 #auth input{width:100%;padding:14px;background:#090909;border:1px solid #444;border-radius:10px;color:white;font-size:16px}
 .action{width:100%;padding:14px;margin-top:18px;background:#c40019;color:white;border:0;border-radius:10px;font-size:17px}
+.action:disabled{opacity:.6;cursor:wait}
 #message{display:none;background:#292929;padding:12px;margin-top:15px;border-radius:8px;line-height:1.7;overflow-wrap:anywhere}
-@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}nav button{font-size:14px;padding:8px}.hero{padding:25px 12px}.hero-logo{font-size:65px}}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center}
+nav button{font-size:14px;padding:8px}
+.hero{padding:25px 12px}
+.hero-logo{font-size:65px}
+}
 </style>
 </head>
+
 <body>
 
 <section id="auth">
 <h2>HAMO FREE «V»</h2>
 <p style="text-align:center;color:#aaa">مرحباً بك في منصتنا الرقمية</p>
+
 <div style="display:flex;gap:8px">
 <button class="action" type="button" onclick="setMode('login')">تسجيل الدخول</button>
 <button class="action" type="button" onclick="setMode('signup')">إنشاء حساب</button>
 </div>
-<form id="authForm" onsubmit="event.preventDefault()">
+
+<form id="authForm">
 <div id="nameBox" style="display:none">
 <label>الاسم</label>
 <input id="name" type="text" placeholder="اسمك">
 </div>
+
 <label>البريد الإلكتروني</label>
 <input id="email" type="email" required placeholder="البريد الإلكتروني">
+
 <label>كلمة المرور</label>
 <input id="password" type="password" required minlength="6" placeholder="كلمة المرور">
-<button class="action" id="submitBtn">تسجيل الدخول</button>
+
+<button class="action" id="submitBtn" type="submit">تسجيل الدخول</button>
 </form>
+
 <div id="message"></div>
 </section>
 
 <div id="site" style="display:none">
+
 <header>
 <div class="brand">
 <div class="logo">♛ H<span>V</span></div>
 <strong>Hamo Free «V»</strong>
 <small>تم التطوير بواسطة Mohamed Elsaiyed</small>
 </div>
+
 <nav>
 <button class="active" data-panel="home">⌂ الرئيسية</button>
 <button data-panel="offers">🎁 العروض</button>
@@ -100,24 +117,46 @@ footer strong{color:#e00019}
 </section>
 
 <main>
+
 <section id="home" class="panel active">
 <h2 class="section-title">لوحة التحكم الرئيسية</h2>
+
 <div class="grid">
 <div class="card">
 <div class="card-head">🎁 العروض المتاحة</div>
-<div class="card-body"><div class="symbol">🎁</div><p>اكتشف العروض والفرص المميزة</p><button class="outline" onclick="openPanel('offers')">عرض المزيد</button></div>
+<div class="card-body">
+<div class="symbol">🎁</div>
+<p>اكتشف العروض والفرص المميزة</p>
+<button class="outline" onclick="openPanel('offers')">عرض المزيد</button>
 </div>
+</div>
+
 <div class="card">
 <div class="card-head">٪ الكوبونات</div>
-<div class="card-body"><div class="symbol">🎟️</div><p>تابع الكوبونات والتخفيضات الجديدة</p><button class="outline" onclick="openPanel('coupons')">عرض المزيد</button></div>
+<div class="card-body">
+<div class="symbol">🎟️</div>
+<p>تابع الكوبونات والتخفيضات الجديدة</p>
+<button class="outline" onclick="openPanel('coupons')">عرض المزيد</button>
 </div>
+</div>
+
 <div class="card">
 <div class="card-head">⟳ آخر التحديثات</div>
-<div class="card-body"><div class="symbol">📢</div><p>تابع آخر أخبار وتحديثات المنصة</p><button class="outline" onclick="openPanel('updates')">عرض المزيد</button></div>
+<div class="card-body">
+<div class="symbol">📢</div>
+<p>تابع آخر أخبار وتحديثات المنصة</p>
+<button class="outline" onclick="openPanel('updates')">عرض المزيد</button>
 </div>
+</div>
+
 <div class="card account">
 <div class="card-head">♟ حسابك</div>
-<div class="card-body"><div class="symbol">👤</div><p>مرحباً بك مجدداً</p><p class="email" id="userEmail"></p><button class="outline" onclick="openPanel('account')">حسابي</button></div>
+<div class="card-body">
+<div class="symbol">👤</div>
+<p>مرحباً بك مجدداً</p>
+<p class="email" id="userEmail"></p>
+<button class="outline" onclick="openPanel('account')">حسابي</button>
+</div>
 </div>
 </div>
 </section>
@@ -146,10 +185,11 @@ footer strong{color:#e00019}
 <p>البريد الإلكتروني:</p>
 <p class="email" id="accountEmail"></p>
 <p class="status">حالة الحساب: مسجل الدخول</p>
-<button class="action" onclick="logout()">تسجيل الخروج</button>
+<button class="action" type="button" onclick="logout()">تسجيل الخروج</button>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -158,82 +198,163 @@ footer strong{color:#e00019}
 <p>© جميع الحقوق محفوظة</p>
 <p>تم التطوير بواسطة Mohamed Elsaiyed</p>
 </footer>
+
 </div>
 
 <script>
-const URL="https://ekkgranmghdgrfsplqny.supabase.co";
-const KEY="sb_publishable_fAm6ZQg3be3FSmqFaUK0sg_aXlWz9qJ";
-const db=window.supabase.createClient(URL,KEY);
-let mode="login";
+const SUPABASE_URL = "https://ekkgranmghdgrfsplqny.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fAm6ZQg3be3FSmqFaUK0sg_aXlWz9qJ";
 
-function msg(t){
-const el=document.getElementById("message");
-el.textContent=t;
-el.style.display="block";
+let db = null;
+let mode = "login";
+
+function msg(message) {
+  const el = document.getElementById("message");
+  el.textContent = message;
+  el.style.display = "block";
 }
-function setMode(m){
-mode=m;
-document.getElementById("nameBox").style.display=m==="signup"?"block":"none";
-document.getElementById("submitBtn").textContent=m==="signup"?"إنشاء حساب":"تسجيل الدخول";
-document.getElementById("message").style.display="none";
+
+function setMode(newMode) {
+  mode = newMode;
+  document.getElementById("nameBox").style.display =
+    mode === "signup" ? "block" : "none";
+
+  document.getElementById("submitBtn").textContent =
+    mode === "signup" ? "إنشاء حساب" : "تسجيل الدخول";
+
+  document.getElementById("message").style.display = "none";
 }
-function showUser(user){
-if(!user)return;
-document.getElementById("auth").style.display="none";
-document.getElementById("site").style.display="block";
-document.getElementById("userEmail").textContent=user.email||"";
-document.getElementById("accountEmail").textContent=user.email||"";
+
+function showUser(user) {
+  if (!user) return;
+
+  document.getElementById("auth").style.display = "none";
+  document.getElementById("site").style.display = "block";
+  document.getElementById("userEmail").textContent = user.email || "";
+  document.getElementById("accountEmail").textContent = user.email || "";
 }
-function openPanel(id){
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));
-window.scrollTo(0,0);
+
+function openPanel(id) {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  const selected = document.getElementById(id);
+  if (selected) selected.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.panel === id);
+  });
+
+  window.scrollTo(0, 0);
 }
-document.querySelectorAll("nav button").forEach(b=>{
-b.addEventListener("click",()=>openPanel(b.dataset.panel));
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    openPanel(button.dataset.panel);
+  });
 });
-document.getElementById("authForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const btn=document.getElementById("submitBtn");
-btn.disabled=true;
-try{
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-let result;
-if(mode==="signup"){
-const name=document.getElementById("name").value.trim();
-result=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
-if(!result.error){
-if(result.data.session)showUser(result.data.user);
-else msg("تم إنشاء الحساب. افتح رسالة البريد الإلكتروني وأكد حسابك، ثم سجل الدخول.");
+
+async function logout() {
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    msg("تعذر تسجيل الخروج: " + error.message);
+    return;
+  }
+
+  document.getElementById("site").style.display = "none";
+  document.getElementById("auth").style.display = "block";
+  setMode("login");
 }
-}else{
-result=await db.auth.signInWithPassword({email,password});
-if(!result.error)showUser(result.data.user);
-}
-if(result.error)msg("تعذر إكمال العملية: "+result.error.message);
-}catch(err){msg("حدث خطأ. حاول مرة أخرى.");}
-finally{btn.disabled=false;}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("submitBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ التنفيذ...";
+
+  try {
+    if (!db) {
+      throw new Error("تعذر تحميل خدمة تسجيل الدخول. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.");
+    }
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    let result;
+
+    if (mode === "signup") {
+      const name = document.getElementById("name").value.trim();
+
+      result = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name }
+        }
+      });
+
+      if (!result.error) {
+        if (result.data.session) {
+          showUser(result.data.user);
+        } else {
+          msg("تم إنشاء الحساب. افتح رسالة البريد الإلكتروني لتأكيد حسابك، ثم سجل الدخول.");
+        }
+      }
+    } else {
+      result = await db.auth.signInWithPassword({ email, password });
+
+      if (!result.error) {
+        showUser(result.data.user);
+      }
+    }
+
+    if (result && result.error) {
+      msg("تعذر إكمال العملية: " + result.error.message);
+    }
+
+  } catch (error) {
+    msg("حدث خطأ: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = mode === "signup" ? "إنشاء حساب" : "تسجيل الدخول";
+  }
 });
-async function logout(){
-const {error}=await db.auth.signOut();
-if(error){alert("تعذر تسجيل الخروج. حاول مرة أخرى.");return;}
-document.getElementById("site").style.display="none";
-document.getElementById("auth").style.display="block";
-setMode("login");
+
+async function startApp() {
+  if (!window.supabase || !window.supabase.createClient) {
+    msg("تعذر تحميل خدمة تسجيل الدخول. تحقق من اتصال الإنترنت.");
+    return;
+  }
+
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (session) {
+      showUser(session.user);
+    } else if (event === "SIGNED_OUT") {
+      document.getElementById("site").style.display = "none";
+      document.getElementById("auth").style.display = "block";
+    }
+  });
+
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+    if (data.session) showUser(data.session.user);
+
+  } catch (error) {
+    msg("تعذر التحقق من الجلسة: " + error.message);
+  }
 }
-db.auth.onAuthStateChange((event,session)=>{
-if(session)showUser(session.user);
-else if(event==="SIGNED_OUT"){
-document.getElementById("site").style.display="none";
-document.getElementById("auth").style.display="block";
-}
-});
-(async()=>{
-const {data}=await db.auth.getSession();
-if(data.session)showUser(data.session.user);
-})();
+
+startApp();
 </script>
+
 </body>
 </html>
